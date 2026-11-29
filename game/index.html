@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Clash — a two-player fighting game</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #160a24; height: 100%; }
+  body { display: flex; align-items: center; justify-content: center; font-family: system-ui, sans-serif; }
+  #wrap { width: min(1280px, 100vw); }
+  canvas { display: block; width: 100%; height: auto; background: #2b1a4e; cursor: pointer; }
+  p { color: #b9a8d6; text-align: center; font-size: 13px; margin: 8px 0 0; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="720"></canvas>
+  <p id="hint">Ember Clash — Kira vs Bram. P1: A/D/W/S + F/G/H &nbsp;·&nbsp; P2: arrows + , / . / / &nbsp;·&nbsp; Click 2 PLAYERS or VS CPU, or press Enter / C.</p>
+</div>
+<script>
+  // Screenshot mode: hide the page hint so the capture is exactly the game.
+  if (new URLSearchParams(window.location.search).get('shot')) {
+    document.getElementById('hint').style.display = 'none';
+  }
+</script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
